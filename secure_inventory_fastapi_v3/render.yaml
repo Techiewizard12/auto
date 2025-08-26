@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: secure-inventory-fastapi
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn secure_inventory.app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: TABLE_LEDGER
+        value: InventoryLedger
+      - key: TABLE_ITEMS
+        value: Items
+      - key: ORDER_EMAIL
+        value: purchasing@example.com
+      - key: SES_FROM
+        value: noreply@example.com
